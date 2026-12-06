@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: txon-04-weather-viewer
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start

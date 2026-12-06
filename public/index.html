@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TXON Weather Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <p class="eyebrow">TXON · WEEK 04</p>
+    <h1>Weather <span>Viewer</span></h1>
+    <p class="intro">Search a city for current conditions, temperature, humidity, and wind speed.</p>
+    <form id="weather-form">
+      <input name="city" required placeholder="Search a city, e.g. Nairobi">
+      <button>Get weather</button>
+    </form>
+    <section id="result" aria-live="polite"><p class="muted">Your forecast will appear here.</p></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

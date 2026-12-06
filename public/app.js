@@ -1,6 +1,7 @@
 const form = document.querySelector("#weather-form");
 const result = document.querySelector("#result");
 const recent = document.querySelector("#recent");
+let lastCity = "";
 const recentCities = JSON.parse(localStorage.getItem("atmos-recent-cities") || "[]");
 
 const safe = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -30,6 +31,7 @@ function saveRecent(city) {
 }
 
 async function showWeather(city) {
+  lastCity = city;
   result.innerHTML = '<div class="empty-state"><span>◌</span><p>Reading the sky over ' + safe(city) + '...</p></div>';
   const response = await fetch("/api/weather?city=" + encodeURIComponent(city));
   const data = await response.json();
@@ -57,3 +59,8 @@ recent.addEventListener("click", (event) => {
   }
 });
 renderRecent();
+
+
+setInterval(() => {
+  if (lastCity) showWeather(lastCity);
+}, 300000);

@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TXON Weather Viewer</title>
+  <meta name="description" content="Atmos weather viewer powered by Open-Meteo">
+  <title>Atmos — TXON 04</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="sky-glow"></div>
+  <header class="header"><a class="brand" href="#"><span>◌</span> ATMOS</a><div class="header-meta">OPEN-METEO / LIVE DATA <i></i></div></header>
   <main class="container">
-    <p class="eyebrow">TXON · WEEK 04</p>
-    <h1>Weather <span>Viewer</span></h1>
-    <p class="intro">Search a city for current conditions, temperature, humidity, and wind speed.</p>
-    <form id="weather-form">
-      <input name="city" required placeholder="Search a city, e.g. Nairobi">
-      <button>Get weather</button>
-    </form>
-    <section id="result" aria-live="polite"><p class="muted">Your forecast will appear here.</p></section>
+    <section class="hero"><p class="eyebrow">WEEK 04 · PUBLIC API WEATHER SEARCH</p><h1>Find the weather<br><em>in your world.</em></h1><p class="intro">A quiet, focused forecast experience. Search any city and let the sky tell you what’s happening right now.</p>
+      <form id="weather-form" class="search"><span>⌕</span><input name="city" required placeholder="Search a city — Nairobi, London, Tokyo..." aria-label="City"><button>Show weather <b>↗</b></button></form>
+      <div id="recent" class="recent"></div>
+    </section>
+    <section id="result" class="result" aria-live="polite"><div class="empty-state"><span>✦</span><p>Your live conditions will land here.</p></div></section>
+    <section class="how"><div><p class="eyebrow">WHY IT FEELS DIFFERENT</p><h2>Less noise.<br><em>More atmosphere.</em></h2></div><div class="how-copy"><p>Open-Meteo provides current conditions without an API key. The Express server acts as a clean proxy, keeping the browser lightweight and the integration easy to understand.</p><div class="facts"><span><b>01</b>Geocodes cities</span><span><b>02</b>Fetches live conditions</span><span><b>03</b>Translates weather codes</span></div></div></section>
   </main>
+  <footer class="footer"><span>ATMOS / TXON 04</span><span>BUILT FOR THE CURIOUS</span></footer>
   <script src="app.js"></script>
 </body>
 </html>
